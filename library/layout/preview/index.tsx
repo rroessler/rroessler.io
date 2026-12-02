@@ -9,15 +9,23 @@ import { Anchor, Badge, Brand, Button, Date } from '@rroessler/components';
 
 /** Overview Component. */
 export interface Preview extends Preview.Props {}
-export async function Preview({ route, limit, title }: Preview) {
+export async function Preview({ route, limit, title, filter }: Preview) {
     // prepare the set of files to be used here
     const root = findParent(Source.Loader.content.getPageTree(), route);
 
     // prepare the pages and ensure we sort them as required
     const nodes = root?.children.toSorted(Preview.Sort) ?? [];
 
+    // prepare a suitable filter to be used now
+    const filtered = nodes.filter((node) => {
+        if (typeof filter === 'undefined') return true;
+        else if (typeof filter === 'function') return filter(node);
+        else if (node.type !== 'page') return false;
+        else return node.url.includes(filter);
+    });
+
     // convert our items into suitable values now
-    const cards = await Promise.all(nodes.slice(0, limit).map(Preview.Placard));
+    const cards = await Promise.all(filtered.slice(0, limit).map(Preview.Placard));
 
     // and return the resulting items now
     return [
@@ -38,6 +46,7 @@ export namespace Preview {
         route: string;
         title?: string;
         limit?: number;
+        filter?: string | ((node: Node) => boolean);
     }
 
     /** Card Component. */

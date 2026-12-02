@@ -54,26 +54,45 @@ export class Solution {
     }
 
     /** Prepares a header value. */
-    public header(): string {
+    public bookends(): [string, string] {
         // get the baseline date details
         const { year, day } = this.date();
 
-        // and join a suitable header together
-        return [
+        // prepare some more common links
+        const href = `${Metadata.website}${year}/day/${+day}`;
+        const repo = `${Metadata.tree}/${year}-12/${day}`;
+
+        // join a suitable header together
+        const header = [
             '---',
             `title: '${this.title()}'`,
             `banner: '${this.banner()}'`,
-            `href: ${Metadata.website}${year}/day/${+day}`,
+            `href: ${href}`,
             `description: 'Advent of Code ${year}, Day ${+day} in Sabre'`,
-            `repo: ${Metadata.tree}/${year}-12/${day}`,
+            `repo: ${repo}`,
             '---',
-        ].join('\n');
+        ];
+
+        // join a suitable footer together
+        const footer = [
+            '## Quick Links',
+            '',
+            `- [Advent of Code ${year}, Day ${+day}](${href})`,
+            `- [Source Code for Today's Challenge](${repo})`,
+            `- [Sabre Programming Language Website](https://sabre.rroessler.io)`,
+        ];
+
+        // return our resulting bookends
+        return [header.join('\n'), footer.join('\n')];
     }
 
     /** Extracts a solution to a suitable location. */
     public async extract(): Promise<void> {
+        // prepare the bookends to be used
+        const [header, footer] = this.bookends();
+
         // prepare the full content to be used now
-        const content = `${this.header()}\n\n${this.m_content}`;
+        const content = `${header}\n\n${this.m_content}\n${footer}`;
 
         // prepare the file-path to be used
         const fp = path.resolve(Metadata.outdir, this.title());
