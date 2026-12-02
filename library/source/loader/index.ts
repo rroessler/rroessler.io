@@ -12,11 +12,15 @@ export namespace Loader {
 
     export const docs = m_filter(Collection.docs.toFumadocsSource());
     export const blog = m_filter(Collection.blog.toFumadocsSource({ baseDir: 'blog' }));
+    export const advent = m_filter(Collection.advent.toFumadocsSource({ baseDir: 'advent' }));
     export const snaps = m_filter(Collection.snaps.toFumadocsSource({ baseDir: 'snaps' }));
     export const projects = m_filter(Collection.projects.toFumadocsSource({ baseDir: 'projects' }));
 
     /** Merge all the necessary content together. */
-    export const content = loader({ docs, blog, snaps, projects }, { baseUrl: '/', plugins: [lucideIconsPlugin()] });
+    export const content = loader(
+        { docs, blog, advent, snaps, projects },
+        { baseUrl: '/', plugins: [lucideIconsPlugin()] },
+    );
 
     //  PRIVATE METHODS  //
 

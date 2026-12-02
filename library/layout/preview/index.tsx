@@ -51,7 +51,7 @@ export namespace Preview {
         if (!page || page.type === 'docs') return null;
 
         // prepare the all the details that we will show
-        const title = page.data.title;
+        const title = page.type === 'advent' ? page.data.banner : page.data.title;
         const reading = m_reading(page.data.readingTime?.text);
         const date = page.type === 'blog' ? Date({ value: page.data.date }) : null;
         const repository = page.type !== 'blog' ? m_repository(page.data.repo) : null;

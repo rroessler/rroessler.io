@@ -10,6 +10,9 @@ import { Language } from '@rroessler/language';
 /** Blogs Collection. */
 export const blog = m_define('docs/blog', Schema.post);
 
+/** Advent Collection. */
+export const advent = m_define('docs/advent', Schema.project);
+
 /** Projects Collection. */
 export const snaps = m_define('docs/snaps', Schema.project);
 
@@ -17,7 +20,7 @@ export const snaps = m_define('docs/snaps', Schema.project);
 export const projects = m_define('docs/projects', Schema.project);
 
 /** Other Collections. */
-export const docs = m_define('docs', Schema.page, '!blog', '!snaps', '!projects');
+export const docs = m_define('docs', Schema.page, '!blog', '!snaps', '!projects', '!advent');
 
 /** Fumadocs Configuration. */
 export default fumadocs.defineConfig({

@@ -21,6 +21,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # Environment Files
-.env*.local
+.env*
 .vercel
 next-env.d.ts
+
+# Advent of Code
+docs/advent/[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9].md

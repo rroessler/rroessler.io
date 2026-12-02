@@ -10,6 +10,7 @@
         "--  BUNDLE  --": "",
         "lint": "oxlint",
         "bundle": "next build . --turbopack",
+        "extract": "bun run ./tools/advent",
         "--  CLEAN  --": "",
         "clean": "rimraf .next .source out next-env.d.ts"
     },
@@ -40,6 +41,7 @@
         "rimraf": "^6.1.3",
         "serve": "^14.2.6",
         "tailwindcss": "^4.3.3",
+        "tar-stream": "^3.3.0",
         "typescript": "^6.0.3"
     }
 }
