@@ -45,9 +45,6 @@ export async function Extract(tarball = Metadata.tarball) {
         // check if we have a suitable target file now
         if (invalid) return (stream.resume(), next());
 
-        // show the current entry that we have found
-        console.log(`Found Entry: '${cleaned.join('/')}'`);
-
         // we should read the incoming file now
         const chunks: Buffer[] = [];
         stream.on('data', (chunk) => chunks.push(chunk as Buffer));
